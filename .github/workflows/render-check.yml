@@ -31,7 +31,7 @@ jobs:
         run: playwright install-deps chromium
       - name: Версии
         run: |
-          python -c "import playwright;print('playwright', playwright.__version__)"
+          pip show playwright | head -2
           fc-list | grep -ci inter || true
       - name: 22 сценарії
         run: |
@@ -47,5 +47,5 @@ jobs:
           mkdir -p /tmp/pub; cp -r /tmp/gallery /tmp/pub/gallery 2>/dev/null || true; cp -r /tmp/real /tmp/pub/real 2>/dev/null || true
           cd /tmp/pub; git init -q -b images-test
           git config user.name "dtek-mirror[bot]"; git config user.email "actions@users.noreply.github.com"
-          git add -A; git commit -qm "render-check"
+          git add -A; git commit -q --allow-empty -m "render-check"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:images-test
