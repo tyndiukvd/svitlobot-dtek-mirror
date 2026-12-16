@@ -83,7 +83,12 @@ def main():
     existing = {f for f in os.listdir(a.out) if f.endswith(".png")}
     wanted = {n for n, _ in jobs}
     changed, failed = False, []
-    todo = [(n, d) for n, d in jobs if n not in existing]
+    try:
+        old_design = json.load(open(os.path.join(a.out, "manifest.json"), encoding="utf-8")).get("design")
+    except Exception:
+        old_design = None
+    redraw = old_design != render.DESIGN  # нове оформлення: перемальовуємо все (старі файли лишаються, доки нові не готові)
+    todo = [(n, d) for n, d in jobs if redraw or n not in existing]
     if todo:
         tmp = os.path.join(a.out, ".tmp"); os.makedirs(tmp, exist_ok=True)
         res = render.render_many(todo, tmp)
@@ -98,8 +103,8 @@ def main():
         for f in existing - wanted:
             os.remove(os.path.join(a.out, f)); changed = True
     files = sorted(f for f in os.listdir(a.out) if f.endswith(".png"))
-    if changed or not os.path.exists(os.path.join(a.out, "manifest.json")):
-        man = {"schemaVersion": 1, "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    if changed or redraw or not os.path.exists(os.path.join(a.out, "manifest.json")):
+        man = {"schemaVersion": 1, "design": render.DESIGN, "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                "group": a.group, "files": {f: os.path.getsize(os.path.join(a.out, f)) for f in files}, "failed": failed}
         json.dump(man, open(os.path.join(a.out, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         changed = True
