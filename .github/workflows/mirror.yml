@@ -57,6 +57,19 @@ jobs:
           fi
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
+      - name: Heartbeat (ветка heartbeat, force-push, без раздувания истории)
+        if: steps.fetch.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/heartbeat.py /tmp/hb/heartbeat.json
+          cd /tmp/hb
+          git init -q -b heartbeat
+          git config user.name "dtek-mirror[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add heartbeat.json
+          git commit -qm "heartbeat"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:heartbeat
       - name: Упасть, если забор не удался
         if: steps.fetch.outcome == 'failure'
         run: exit 1
