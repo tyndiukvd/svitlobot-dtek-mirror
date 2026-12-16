@@ -24,6 +24,11 @@ BASE = dict(variant='J', bg='q4', p='p1', fx=1440, tk='p', sw='lightcards', opt=
             maxp=0, tg='split', lfs=26, adapt=True, minh=0, keep=0)
 
 
+# Версія оформлення: змінюйте при правці шаблону, щоб наявні картинки перемалювались (імена ті самі).
+# 2 — 17.12: підвал «ДТЕК · оновлено …» з відступом від кнопки.
+DESIGN = 2
+
+
 def key(halves):
     return hashlib.sha1(halves.encode()).hexdigest()[:10]
 
