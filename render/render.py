@@ -19,13 +19,14 @@ DN = ['Неділя', 'Понеділок', 'Вівторок', 'Середа', 
 MONTHS = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня']
 HALVES_RE = re.compile(r'^[012]{48}$')
 
-# Параметри затвердженого варіанту (як у mkscen.sh: ADAPT=1 LFS=26 TG=split XV=B2M SW=lightcards OPT=1 HT=1440 IC=6 DV=z0 NOCAP=1)
-BASE = dict(variant='J', bg='q4', p='p1', fx=1440, tk='p', sw='lightcards', opt=1, dv='z0', nocap=True, ic='6',
+# Параметри затвердженого варіанту (як у mkscen.sh: ADAPT=1 LFS=26 TG=split XV=B2M SW=lightcards OPT=1 HT=1350 IC=6 DV=z0 NOCAP=1)
+BASE = dict(variant='J', bg='q4', p='p1', fx=1350, tk='p', sw='lightcards', opt=1, dv='z0', nocap=True, ic='6',
             maxp=0, tg='split', lfs=26, adapt=True, minh=0, keep=0)
 
 
 # Версія оформлення: змінюйте при правці шаблону, щоб наявні картинки перемалювались (імена ті самі).
-# 2 — 17.12: підвал «ДТЕК · оновлено …» з відступом від кнопки.
+# 2 — 17.12: підвал «ДТЕК · оновлено …» з відступом від кнопки; висота 1080×1350 (4:5): з довгим підписом
+#     Telegram не додає бічних полів (3:4 давало розмиті поля, перевірено в тест-каналі).
 DESIGN = 2
 
 
@@ -124,7 +125,7 @@ def _launch(pw):
 
 def render_data(browser, data, out):
     """Рендерить один сценарій (словник DATA) у PNG. Повертає звіт автоперевірки qa.js."""
-    page = browser.new_page(viewport={'width': 1080, 'height': 1440}, device_scale_factor=1)
+    page = browser.new_page(viewport={'width': 1080, 'height': BASE['fx']}, device_scale_factor=1)
     errs = []
     page.on('pageerror', lambda e: errs.append(str(e)))
     try:
