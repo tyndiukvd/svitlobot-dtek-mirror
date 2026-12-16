@@ -125,6 +125,10 @@ def fetch_fact():
                 except Exception:
                     os.makedirs(DEBUG, exist_ok=True)
                     try:
+                        html = page.content()
+                        print(f"[debug] title={page.title()!r} url={page.url} html_len={len(html)}", file=sys.stderr)
+                        print("[debug] html head:", re.sub(r"\s+", " ", html[:600]), file=sys.stderr)
+                        print("[debug] маркеры:", {k: (k in html) for k in ("Incapsula", "_Incapsula_Resource", "DisconSchedule", "captcha")}, file=sys.stderr)
                         open(os.path.join(DEBUG, "debug.html"), "w", encoding="utf-8").write(page.content())
                         page.screenshot(path=os.path.join(DEBUG, "debug.png"))
                     except Exception:  # noqa: BLE001
