@@ -4,7 +4,7 @@
 Що рендериться (ім'я файлу = ключ від ВМІСТУ, див. render/render.py; тому кеш raw.githubusercontent
 не може віддати «чужу» картинку: інший графік = інше ім'я):
   g-<дата>-<k>.png            поточний графік на кожну дату >= вчора
-  c-<дата>-<kold>-<knew>.png  «Зміни» для останніх переходів між різними графіками тієї ж дати
+  c-<дата>-<kold>-<knew>.png  «Зміни» від кожного з 5 останніх попередніх графіків цієї дати до поточного
 Ідемпотентно: уже наявні файли не перемальовуються; зайві PNG видаляються (але лише коли є що рендерити —
 порожні/биті дані ніколи не стирають наявні картинки). Картинка з проблемами автоперевірки (QA) не
 публікується: бот тоді шле текст.
@@ -61,9 +61,11 @@ def plan(group, keep_transitions, today):
             continue
         cur, upd = seq[-1]
         jobs.append((render.graph_name(date, cur), render.graph_data(date, cur, upd)))
-        for (old, _), (new, nupd) in list(zip(seq, seq[1:]))[-keep_transitions:]:
-            if render.changes_supported(old, new):
-                jobs.append((render.change_name(date, old, new), render.change_data(date, old, new, nupd)))
+        # «Зміни» з кожного з останніх попередніх графіків до поточного: бот міг пропустити проміжну версію,
+        # тоді він порівнює свій збережений графік із поточним — картинка для цієї пари теж має бути.
+        for old, _ in seq[:-1][-keep_transitions:]:
+            if render.changes_supported(old, cur):
+                jobs.append((render.change_name(date, old, cur), render.change_data(date, old, cur, upd)))
     uniq = []
     for n, d in jobs:
         if n not in seen:
@@ -73,7 +75,7 @@ def plan(group, keep_transitions, today):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("out"); ap.add_argument("--group", default="2.1"); ap.add_argument("--keep-transitions", type=int, default=3)
+    ap.add_argument("out"); ap.add_argument("--group", default="2.1"); ap.add_argument("--keep-transitions", type=int, default=5)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     today = datetime.now(timezone.utc).astimezone(KYIV).date()
