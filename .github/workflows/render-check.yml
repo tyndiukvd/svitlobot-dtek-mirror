@@ -1,0 +1,51 @@
+name: Render check
+# Ручна/пушова перевірка рендера: 22 затверджені сценарії + реальні дані. PNG кладуться у гілку images-test.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["render/**", "scripts/render_images.py", "scripts/publish_images.sh", ".github/workflows/render-check.yml"]
+concurrency:
+  group: render-check
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt }
+      - run: pip install -r requirements.txt
+      - name: Кэш браузера Playwright
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - if: steps.pw.outputs.cache-hit != 'true'
+        run: playwright install --with-deps chromium
+      - if: steps.pw.outputs.cache-hit == 'true'
+        run: playwright install-deps chromium
+      - name: Версии
+        run: |
+          python -c "import playwright;print('playwright', playwright.__version__)"
+          fc-list | grep -ci inter || true
+      - name: 22 сценарії
+        run: |
+          node render/qa/dump_scen.js /tmp/scen.json
+          python render/qa/gallery.py /tmp/scen.json /tmp/gallery
+      - name: Реальні дані
+        run: python scripts/render_images.py /tmp/real
+      - name: Опублікувати в images-test
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/pub; cp -r /tmp/gallery /tmp/pub/gallery 2>/dev/null || true; cp -r /tmp/real /tmp/pub/real 2>/dev/null || true
+          cd /tmp/pub; git init -q -b images-test
+          git config user.name "dtek-mirror[bot]"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "render-check"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:images-test

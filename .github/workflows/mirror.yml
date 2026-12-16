@@ -70,6 +70,12 @@ jobs:
           git add heartbeat.json
           git commit -qm "heartbeat"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:heartbeat
+      - name: Картинки графика (ветка images, один коммит, без роста истории)
+        if: steps.fetch.outcome == 'success'
+        continue-on-error: true   # сбой рендера не должен ронять зеркало: бот в этом случае шлёт текст
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish_images.sh
       - name: Упасть, если забор не удался
         if: steps.fetch.outcome == 'failure'
         run: exit 1
