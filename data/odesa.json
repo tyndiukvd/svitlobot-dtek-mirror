@@ -1,10 +1,10 @@
 {
  "schemaVersion": 1,
  "source": "dtek-oem.com.ua",
- "fetchedAt": "2026-12-16T19:30:54Z",
+ "fetchedAt": "2026-12-16T19:50:54Z",
  "lastSuccessAt": "2026-12-16T19:30:54Z",
- "lastUpdateStatus": "ok",
- "lastError": null,
+ "lastUpdateStatus": "error",
+ "lastError": "Page.wait_for_function: Timeout 30000ms exceeded.",
  "sourceUpdate": "16.12.2026 21:23",
  "contentHash": "6025c7380f6fb8c7",
  "intervals": {
