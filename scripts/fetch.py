@@ -118,7 +118,7 @@ def fetch_fact():
                 page = ctx.new_page()
                 try:
                     page.goto(URL, wait_until="domcontentloaded", timeout=60000)
-                    page.wait_for_function("window.DisconSchedule && DisconSchedule.fact", timeout=30000)
+                    page.wait_for_function("typeof DisconSchedule !== 'undefined' && !!DisconSchedule.fact", timeout=30000)
                     fact = page.evaluate("DisconSchedule.fact")
                     validate(fact)
                     return fact
