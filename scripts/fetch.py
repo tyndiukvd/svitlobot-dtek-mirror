@@ -128,6 +128,9 @@ def fetch_fact():
                         html = page.content()
                         print(f"[debug] title={page.title()!r} url={page.url} html_len={len(html)}", file=sys.stderr)
                         print("[debug] html head:", re.sub(r"\s+", " ", html[:600]), file=sys.stderr)
+                        for m in list(re.finditer(r"DisconSchedule", html))[:6]:
+                            print("[debug] ctx:", re.sub(r"\s+", " ", html[max(0, m.start() - 60):m.start() + 160]), file=sys.stderr)
+                        print("[debug] typeof:", page.evaluate("typeof DisconSchedule + ' ' + (typeof DisconSchedule !== 'undefined' ? Object.keys(DisconSchedule).join(',') : '')"), file=sys.stderr)
                         print("[debug] маркеры:", {k: (k in html) for k in ("Incapsula", "_Incapsula_Resource", "DisconSchedule", "captcha")}, file=sys.stderr)
                         open(os.path.join(DEBUG, "debug.html"), "w", encoding="utf-8").write(page.content())
                         page.screenshot(path=os.path.join(DEBUG, "debug.png"))
