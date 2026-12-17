@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "source": "dtek-oem.com.ua",
- "fetchedAt": "2026-12-17T04:27:48Z",
- "lastSuccessAt": "2026-12-17T04:27:48Z",
+ "fetchedAt": "2026-12-17T07:00:51Z",
+ "lastSuccessAt": "2026-12-17T07:00:51Z",
  "lastUpdateStatus": "ok",
  "lastError": null,
- "sourceUpdate": "17.12.2026 06:24",
- "contentHash": "905c2d9234c0f5d6",
+ "sourceUpdate": "17.12.2026 08:53",
+ "contentHash": "429dbf6c3614f2ad",
  "intervals": {
   "2026-12-17": {
    "GPV1.1": [
@@ -38,9 +38,9 @@
     },
     {
      "start": "11:00",
-     "end": "15:00",
+     "end": "17:00",
      "possible": false,
-     "minutes": 240
+     "minutes": 360
     },
     {
      "start": "21:30",
@@ -165,10 +165,10 @@
      "minutes": 240
     },
     {
-     "start": "12:00",
+     "start": "09:30",
      "end": "15:00",
      "possible": false,
-     "minutes": 180
+     "minutes": 330
     },
     {
      "start": "18:00",
@@ -185,10 +185,10 @@
      "minutes": 240
     },
     {
-     "start": "11:00",
+     "start": "09:00",
      "end": "15:00",
      "possible": false,
-     "minutes": 240
+     "minutes": 360
     },
     {
      "start": "18:00",
@@ -220,9 +220,9 @@
     },
     {
      "start": "07:30",
-     "end": "11:30",
+     "end": "15:00",
      "possible": false,
-     "minutes": 240
+     "minutes": 450
     },
     {
      "start": "18:00",
@@ -278,8 +278,8 @@
      "13": "no",
      "14": "no",
      "15": "no",
-     "16": "yes",
-     "17": "yes",
+     "16": "no",
+     "17": "no",
      "18": "yes",
      "19": "yes",
      "20": "yes",
@@ -454,9 +454,9 @@
      "7": "yes",
      "8": "yes",
      "9": "yes",
-     "10": "yes",
-     "11": "yes",
-     "12": "yes",
+     "10": "second",
+     "11": "no",
+     "12": "no",
      "13": "no",
      "14": "no",
      "15": "no",
@@ -480,8 +480,8 @@
      "7": "yes",
      "8": "yes",
      "9": "yes",
-     "10": "yes",
-     "11": "yes",
+     "10": "no",
+     "11": "no",
      "12": "no",
      "13": "no",
      "14": "no",
@@ -534,10 +534,10 @@
      "9": "no",
      "10": "no",
      "11": "no",
-     "12": "first",
-     "13": "yes",
-     "14": "yes",
-     "15": "yes",
+     "12": "no",
+     "13": "no",
+     "14": "no",
+     "15": "no",
      "16": "yes",
      "17": "yes",
      "18": "yes",
@@ -550,7 +550,7 @@
     }
    }
   },
-  "update": "17.12.2026 06:24",
+  "update": "17.12.2026 08:53",
   "today": 1797458400
  }
 }
