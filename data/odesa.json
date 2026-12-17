@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "source": "dtek-oem.com.ua",
- "fetchedAt": "2026-12-17T04:01:36Z",
- "lastSuccessAt": "2026-12-17T04:01:36Z",
+ "fetchedAt": "2026-12-17T04:27:48Z",
+ "lastSuccessAt": "2026-12-17T04:27:48Z",
  "lastUpdateStatus": "ok",
  "lastError": null,
- "sourceUpdate": "17.12.2026 05:54",
- "contentHash": "7e6a2c17d5c7203b",
+ "sourceUpdate": "17.12.2026 06:24",
+ "contentHash": "905c2d9234c0f5d6",
  "intervals": {
   "2026-12-17": {
    "GPV1.1": [
@@ -51,6 +51,12 @@
    ],
    "GPV2.1": [
     {
+     "start": "07:00",
+     "end": "08:00",
+     "possible": false,
+     "minutes": 60
+    },
+    {
      "start": "11:00",
      "end": "18:30",
      "possible": false,
@@ -64,6 +70,12 @@
     }
    ],
    "GPV2.2": [
+    {
+     "start": "07:00",
+     "end": "08:00",
+     "possible": false,
+     "minutes": 60
+    },
     {
      "start": "11:00",
      "end": "18:30",
@@ -193,10 +205,10 @@
      "minutes": 90
     },
     {
-     "start": "08:00",
+     "start": "07:30",
      "end": "15:00",
      "possible": false,
-     "minutes": 420
+     "minutes": 450
     }
    ],
    "GPV6.2": [
@@ -207,10 +219,10 @@
      "minutes": 90
     },
     {
-     "start": "08:00",
+     "start": "07:30",
      "end": "11:30",
      "possible": false,
-     "minutes": 210
+     "minutes": 240
     },
     {
      "start": "18:00",
@@ -284,7 +296,7 @@
      "5": "yes",
      "6": "yes",
      "7": "yes",
-     "8": "yes",
+     "8": "no",
      "9": "yes",
      "10": "yes",
      "11": "yes",
@@ -310,7 +322,7 @@
      "5": "yes",
      "6": "yes",
      "7": "yes",
-     "8": "yes",
+     "8": "no",
      "9": "yes",
      "10": "yes",
      "11": "yes",
@@ -492,7 +504,7 @@
      "5": "yes",
      "6": "yes",
      "7": "yes",
-     "8": "yes",
+     "8": "second",
      "9": "no",
      "10": "no",
      "11": "no",
@@ -518,7 +530,7 @@
      "5": "yes",
      "6": "yes",
      "7": "yes",
-     "8": "yes",
+     "8": "second",
      "9": "no",
      "10": "no",
      "11": "no",
@@ -538,7 +550,7 @@
     }
    }
   },
-  "update": "17.12.2026 05:54",
+  "update": "17.12.2026 06:24",
   "today": 1797458400
  }
 }
