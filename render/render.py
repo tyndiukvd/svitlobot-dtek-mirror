@@ -27,7 +27,9 @@ BASE = dict(variant='J', bg='q4', p='p1', fx=1350, tk='p', sw='lightcards', opt=
 # Версія оформлення: змінюйте при правці шаблону, щоб наявні картинки перемалювались (імена ті самі).
 # 2 — 17.12: підвал «ДТЕК · оновлено …» з відступом від кнопки; висота 1080×1350 (4:5): з довгим підписом
 #     Telegram не додає бічних полів (3:4 давало розмиті поля, перевірено в тест-каналі).
-DESIGN = 2
+#     3 — 18.12: «проста таблиця» (DTEK-стиль, render/table.py). Відкат: STYLE='card' + DESIGN=4 (старий шаблон card.html лишається).
+STYLE = 'table'
+DESIGN = 3 if STYLE == 'table' else 4
 
 
 def key(halves):
@@ -82,7 +84,7 @@ def graph_data(date, halves, upd):
         segs.append(dict(a=r[0], b=r[1], k=k)); t = r[1]
     if t < 1440: segs.append(dict(a=t, b=1440, k='on'))
     return dict(kicker='Графік відключень', date=date_label(date), upd=upd, cardsTitle='Світла не буде', segs=segs,
-                cards=[dict(k=k, r=r) for r, k in allr], light=light_of([r for r, _ in allr]))
+                cards=[dict(k=k, r=r) for r, k in allr], light=light_of([r for r, _ in allr]), halves=halves)
 
 
 def change_data(date, old_halves, new_halves, upd):
@@ -110,7 +112,7 @@ def change_data(date, old_halves, new_halves, upd):
             cards.append(dict(k='removed', tag='ПРИБРАНО', r=o, pill=' '))
     cards.sort(key=lambda c: c['r'][0])
     return dict(kicker='Зміни у графіку', date=date_label(date), upd=upd, cardsTitle='Світла не буде', segs=segs,
-                cards=cards, light=light_of(news))
+                cards=cards, light=light_of(news), halves=new_halves, old=old_halves)
 
 
 def changes_supported(old, new):
@@ -124,7 +126,16 @@ def _launch(pw):
 
 
 def render_data(browser, data, out):
-    """Рендерить один сценарій (словник DATA) у PNG. Повертає звіт автоперевірки qa.js."""
+    """Рендерить один сценарій (словник DATA) у PNG. Повертає звіт автоперевірки ({'issues': [...]})."""
+    h = data.get('halves') or ''
+    # «Можливо» (2) таблиця поки не показує: для таких графіків лишається старий шаблон
+    if STYLE == 'table' and h and '2' not in h and '2' not in (data.get('old') or ''):
+        import table
+        return table.render_table(browser, BASE, data, out, os.path.join(__import__('tempfile').gettempdir(), 'svitlobot-shell'))
+    return render_card(browser, data, out)
+
+
+def render_card(browser, data, out):
     page = browser.new_page(viewport={'width': 1080, 'height': BASE['fx']}, device_scale_factor=1)
     errs = []
     page.on('pageerror', lambda e: errs.append(str(e)))
