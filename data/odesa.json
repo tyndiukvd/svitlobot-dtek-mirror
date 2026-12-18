@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "source": "dtek-oem.com.ua",
- "fetchedAt": "2026-12-18T05:54:41Z",
- "lastSuccessAt": "2026-12-18T05:54:41Z",
+ "fetchedAt": "2026-12-18T06:14:58Z",
+ "lastSuccessAt": "2026-12-18T06:14:58Z",
  "lastUpdateStatus": "ok",
  "lastError": null,
- "sourceUpdate": "18.12.2026 07:41",
- "contentHash": "cf7ed478a2ab22ea",
+ "sourceUpdate": "18.12.2026 08:11",
+ "contentHash": "736e68843c4aa606",
  "intervals": {
   "2026-12-18": {
    "GPV1.1": [
@@ -38,9 +38,9 @@
     },
     {
      "start": "08:00",
-     "end": "12:00",
+     "end": "15:30",
      "possible": false,
-     "minutes": 240
+     "minutes": 450
     },
     {
      "start": "18:30",
@@ -64,9 +64,9 @@
     },
     {
      "start": "18:30",
-     "end": "22:30",
+     "end": "23:30",
      "possible": false,
-     "minutes": 240
+     "minutes": 300
     }
    ],
    "GPV2.2": [
@@ -106,9 +106,9 @@
    "GPV3.2": [
     {
      "start": "11:30",
-     "end": "15:30",
+     "end": "19:00",
      "possible": false,
-     "minutes": 240
+     "minutes": 450
     },
     {
      "start": "22:00",
@@ -174,9 +174,9 @@
     },
     {
      "start": "15:00",
-     "end": "19:00",
+     "end": "22:30",
      "possible": false,
-     "minutes": 240
+     "minutes": 450
     }
    ],
    "GPV6.1": [
@@ -196,9 +196,9 @@
    "GPV6.2": [
     {
      "start": "06:00",
-     "end": "08:30",
+     "end": "12:00",
      "possible": false,
-     "minutes": 150
+     "minutes": 360
     },
     {
      "start": "15:00",
@@ -251,10 +251,10 @@
      "10": "no",
      "11": "no",
      "12": "no",
-     "13": "yes",
-     "14": "yes",
-     "15": "yes",
-     "16": "yes",
+     "13": "no",
+     "14": "no",
+     "15": "no",
+     "16": "first",
      "17": "yes",
      "18": "yes",
      "19": "second",
@@ -287,8 +287,8 @@
      "20": "no",
      "21": "no",
      "22": "no",
-     "23": "first",
-     "24": "yes"
+     "23": "no",
+     "24": "first"
     },
     "GPV2.2": {
      "1": "no",
@@ -358,10 +358,10 @@
      "13": "no",
      "14": "no",
      "15": "no",
-     "16": "first",
-     "17": "yes",
-     "18": "yes",
-     "19": "yes",
+     "16": "no",
+     "17": "no",
+     "18": "no",
+     "19": "no",
      "20": "yes",
      "21": "yes",
      "22": "yes",
@@ -466,10 +466,10 @@
      "17": "no",
      "18": "no",
      "19": "no",
-     "20": "yes",
-     "21": "yes",
-     "22": "yes",
-     "23": "yes",
+     "20": "no",
+     "21": "no",
+     "22": "no",
+     "23": "first",
      "24": "yes"
     },
     "GPV6.1": {
@@ -507,10 +507,10 @@
      "6": "yes",
      "7": "no",
      "8": "no",
-     "9": "first",
-     "10": "yes",
-     "11": "yes",
-     "12": "yes",
+     "9": "no",
+     "10": "no",
+     "11": "no",
+     "12": "no",
      "13": "yes",
      "14": "yes",
      "15": "yes",
@@ -526,7 +526,7 @@
     }
    }
   },
-  "update": "18.12.2026 07:41",
+  "update": "18.12.2026 08:11",
   "today": 1797544800
  }
 }
