@@ -127,9 +127,8 @@ def _launch(pw):
 
 def render_data(browser, data, out):
     """Рендерить один сценарій (словник DATA) у PNG. Повертає звіт автоперевірки ({'issues': [...]})."""
-    h = data.get('halves') or ''
-    # «Можливо» (2) таблиця поки не показує: для таких графіків лишається старий шаблон
-    if STYLE == 'table' and h and '2' not in h and '2' not in (data.get('old') or ''):
+    # «Можливо» (2) таблиця не показує і окремого запасного шаблону для них немає (рішення 18.12): рахуються лише відключення (1)
+    if STYLE == 'table' and data.get('halves'):
         import table
         return table.render_table(browser, BASE, data, out, os.path.join(__import__('tempfile').gettempdir(), 'svitlobot-shell'))
     return render_card(browser, data, out)
