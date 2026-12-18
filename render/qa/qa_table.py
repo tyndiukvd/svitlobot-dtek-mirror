@@ -69,7 +69,8 @@ def check(png,g,sg=None,exp_labels=None,zebra_png=None,band=3):
           cz=ch&(X>=x0)&(X<x1)&(Y>=y0)&(Y<y1)&~rounded_inside(X,Y,x0+3,y0+3,ir-3,ib-3,max(1,ri-3))
           n=int(cz.sum())
           if n: out.append(f'кол{ci+1}: зебра біля скругленого кута ({n} пікс.)')
-  n=int((red&~anycol&(Y>230)).sum())
+  top=min(c['r'][1] for c in g['cols'])-30; bot=max(c['r'][3] for c in g['cols'])+30  # лише навколо таблиць: у шапці/підвалі є помаранчева блискавка
+  n=int((red&~anycol&(Y>top)&(Y<bot)).sum())
   if n: out.append(f'червоне за межами таблиць ({n} пікс.)')
   for t in g['texts']:
     if t['fs']<20: out.append(f'шрифт {t["fs"]}px: {t["t"]}')
