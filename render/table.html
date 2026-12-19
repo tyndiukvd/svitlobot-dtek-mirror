@@ -92,7 +92,7 @@ body{background:#000}
 .HF .th{background:linear-gradient(180deg,rgba(34,230,242,.62),rgba(34,230,242,.40));border-bottom:2.5px solid #22e6f2}.HF .th b{border-right-color:#22e6f2;text-shadow:0 1px 8px rgba(0,40,50,.55)}
 .Kn .chg.ad,.Kz .chg,.Kb .chg.ad{display:none}
 .Kt .chg.ad{display:none}
-.Kt .chg.rm{border:0;clip-path:inset(3.5px);background:repeating-linear-gradient(135deg,rgba(255,92,112,.42) 0 9px,transparent 9px 18px)}
+.Kt .chg.rm{border:0;clip-path:inset(3.5px);background:repeating-linear-gradient(135deg,rgba(255,92,112,.28) 0 9px,transparent 9px 18px)}
 .Kb .chg.rm{border:0;clip-path:inset(3.5px);background:repeating-linear-gradient(135deg,rgba(184,108,120,.55) 0 9px,rgba(184,108,120,.16) 9px 18px)}
 .Kn .chg.ad{display:none}
 .Kn .chg.rm{border:2px solid #ff4d68;background:#15262b;box-shadow:inset 0 0 10px rgba(255,77,104,.3),0 0 6px rgba(255,77,104,.28)}
@@ -180,6 +180,8 @@ function build(){
    const Y=(h,end)=>{const r0=Math.max(0,Math.min(11,end?Math.ceil(h-c0)-1:Math.floor(h-c0))),f=(h-c0)-r0,cr=rows[r0].children[1].getBoundingClientRect();return cr.top+f*cr.height};
    const yt=Y(s0,0),yb=Y(e0,1),cr0=rows[0].children[1].getBoundingClientRect(),P=v=>(v-rr.top)/zoom-R.clientTop;
    const bx=document.createElement('div');bx.className='chg '+kind;bx.style.top=P(yt)+'px';bx.style.height=((yb-yt)/zoom)+'px';bx.style.left=(((cr0.left-rr.left)/zoom-R.clientLeft))+'px';bx.style.width=(cr0.width/zoom)+'px';R.appendChild(bx);
+   if(kind=='rm'){const GP=3.5,H0=P(yt),st=[];for(let h=Math.floor(s0)+1;h<e0;h++){const r=rows[h-c0];if(!r)continue;const y=(r.getBoundingClientRect().top-rr.top)/zoom-R.clientTop-H0;st.push(y-GP,y+GP)}
+    if(st.length){let g='#000 0',i=0;for(;i<st.length;i+=2)g+=','+'#000 '+st[i]+'px,transparent '+st[i]+'px,transparent '+st[i+1]+'px,#000 '+st[i+1]+'px';const m='linear-gradient(180deg,'+g+')';bx.style.webkitMaskImage=m;bx.style.maskImage=m}}
    });
   add.forEach(([a,b])=>{const fresh=!pv.some(([p,q])=>p<b&&q>a&&iv.some(([x,y])=>x<q&&y>p&&x<=a&&y>=b));const isNew=!o.slice(a*2,b*2).some(Boolean)&&!(a>0&&o[a*2-1])&&!(b<24&&o[b*2]);put(a,b,'ad');});
   rem.forEach(([a,b])=>{const gone=!(a>0&&n[a*2-1])&&!(b<24&&n[b*2]);put(a,b,'rm')});

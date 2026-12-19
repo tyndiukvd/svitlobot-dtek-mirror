@@ -28,8 +28,9 @@ BASE = dict(variant='J', bg='q4', p='p1', fx=1350, tk='p', sw='lightcards', opt=
 # 2 — 17.12: підвал «ДТЕК · оновлено …» з відступом від кнопки; висота 1080×1350 (4:5): з довгим підписом
 #     Telegram не додає бічних полів (3:4 давало розмиті поля, перевірено в тест-каналі).
 #     3 — 18.12: «проста таблиця» (DTEK-стиль, render/table.py). Відкат: STYLE='card' + DESIGN=4 (старий шаблон card.html лишається).
+#     5 — 19.12: зебра «Змін» не накриває зелені лінії годин (розрив 7px), прозорість −⅓.
 STYLE = 'table'
-DESIGN = 3 if STYLE == 'table' else 4
+DESIGN = 5 if STYLE == 'table' else 4
 
 
 def key(halves):
