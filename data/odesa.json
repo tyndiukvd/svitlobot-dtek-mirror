@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "source": "dtek-oem.com.ua",
- "fetchedAt": "2026-12-18T22:04:43Z",
- "lastSuccessAt": "2026-12-18T22:04:43Z",
+ "fetchedAt": "2026-12-19T03:27:50Z",
+ "lastSuccessAt": "2026-12-19T03:27:50Z",
  "lastUpdateStatus": "ok",
  "lastError": null,
- "sourceUpdate": "18.12.2026 23:44",
- "contentHash": "4aa54d166bd6f76c",
+ "sourceUpdate": "19.12.2026 05:18",
+ "contentHash": "d35ede624cdbe92c",
  "intervals": {
   "2026-12-19": {
    "GPV1.1": [
@@ -27,10 +27,10 @@
    ],
    "GPV2.1": [
     {
-     "start": "08:30",
-     "end": "12:30",
+     "start": "06:00",
+     "end": "09:00",
      "possible": false,
-     "minutes": 240
+     "minutes": 180
     },
     {
      "start": "15:30",
@@ -41,10 +41,10 @@
    ],
    "GPV2.2": [
     {
-     "start": "08:30",
-     "end": "12:30",
+     "start": "06:00",
+     "end": "09:00",
      "possible": false,
-     "minutes": 240
+     "minutes": 180
     },
     {
      "start": "15:30",
@@ -54,34 +54,6 @@
     }
    ],
    "GPV3.1": [
-    {
-     "start": "08:30",
-     "end": "16:00",
-     "possible": false,
-     "minutes": 450
-    },
-    {
-     "start": "19:00",
-     "end": "23:00",
-     "possible": false,
-     "minutes": 240
-    }
-   ],
-   "GPV3.2": [
-    {
-     "start": "08:30",
-     "end": "16:00",
-     "possible": false,
-     "minutes": 450
-    },
-    {
-     "start": "19:00",
-     "end": "23:00",
-     "possible": false,
-     "minutes": 240
-    }
-   ],
-   "GPV4.1": [
     {
      "start": "08:30",
      "end": "12:30",
@@ -101,12 +73,40 @@
      "minutes": 240
     }
    ],
-   "GPV4.2": [
+   "GPV3.2": [
     {
      "start": "08:30",
      "end": "12:30",
      "possible": false,
      "minutes": 240
+    },
+    {
+     "start": "19:00",
+     "end": "23:00",
+     "possible": false,
+     "minutes": 240
+    }
+   ],
+   "GPV4.1": [
+    {
+     "start": "15:00",
+     "end": "16:00",
+     "possible": false,
+     "minutes": 60
+    },
+    {
+     "start": "19:00",
+     "end": "23:00",
+     "possible": false,
+     "minutes": 240
+    }
+   ],
+   "GPV4.2": [
+    {
+     "start": "15:00",
+     "end": "16:00",
+     "possible": false,
+     "minutes": 60
     },
     {
      "start": "19:00",
@@ -145,10 +145,10 @@
    ],
    "GPV6.1": [
     {
-     "start": "12:00",
+     "start": "15:00",
      "end": "16:00",
      "possible": false,
-     "minutes": 240
+     "minutes": 60
     },
     {
      "start": "22:30",
@@ -159,10 +159,10 @@
    ],
    "GPV6.2": [
     {
-     "start": "12:00",
+     "start": "15:00",
      "end": "19:30",
      "possible": false,
-     "minutes": 450
+     "minutes": 270
     },
     {
      "start": "22:30",
@@ -235,13 +235,13 @@
      "4": "yes",
      "5": "yes",
      "6": "yes",
-     "7": "yes",
-     "8": "yes",
-     "9": "second",
-     "10": "no",
-     "11": "no",
-     "12": "no",
-     "13": "first",
+     "7": "no",
+     "8": "no",
+     "9": "no",
+     "10": "yes",
+     "11": "yes",
+     "12": "yes",
+     "13": "yes",
      "14": "yes",
      "15": "yes",
      "16": "second",
@@ -261,13 +261,13 @@
      "4": "yes",
      "5": "yes",
      "6": "yes",
-     "7": "yes",
-     "8": "yes",
-     "9": "second",
-     "10": "no",
-     "11": "no",
-     "12": "no",
-     "13": "first",
+     "7": "no",
+     "8": "no",
+     "9": "no",
+     "10": "yes",
+     "11": "yes",
+     "12": "yes",
+     "13": "yes",
      "14": "yes",
      "15": "yes",
      "16": "second",
@@ -293,9 +293,9 @@
      "10": "no",
      "11": "no",
      "12": "no",
-     "13": "no",
-     "14": "no",
-     "15": "no",
+     "13": "first",
+     "14": "yes",
+     "15": "yes",
      "16": "no",
      "17": "yes",
      "18": "yes",
@@ -319,10 +319,10 @@
      "10": "no",
      "11": "no",
      "12": "no",
-     "13": "no",
-     "14": "no",
-     "15": "no",
-     "16": "no",
+     "13": "first",
+     "14": "yes",
+     "15": "yes",
+     "16": "yes",
      "17": "yes",
      "18": "yes",
      "19": "yes",
@@ -341,11 +341,11 @@
      "6": "yes",
      "7": "yes",
      "8": "yes",
-     "9": "second",
-     "10": "no",
-     "11": "no",
-     "12": "no",
-     "13": "first",
+     "9": "yes",
+     "10": "yes",
+     "11": "yes",
+     "12": "yes",
+     "13": "yes",
      "14": "yes",
      "15": "yes",
      "16": "no",
@@ -367,14 +367,14 @@
      "6": "yes",
      "7": "yes",
      "8": "yes",
-     "9": "second",
-     "10": "no",
-     "11": "no",
-     "12": "no",
-     "13": "first",
+     "9": "yes",
+     "10": "yes",
+     "11": "yes",
+     "12": "yes",
+     "13": "yes",
      "14": "yes",
      "15": "yes",
-     "16": "yes",
+     "16": "no",
      "17": "yes",
      "18": "yes",
      "19": "yes",
@@ -449,9 +449,9 @@
      "10": "yes",
      "11": "yes",
      "12": "yes",
-     "13": "no",
-     "14": "no",
-     "15": "no",
+     "13": "yes",
+     "14": "yes",
+     "15": "yes",
      "16": "no",
      "17": "yes",
      "18": "yes",
@@ -475,9 +475,9 @@
      "10": "yes",
      "11": "yes",
      "12": "yes",
-     "13": "no",
-     "14": "no",
-     "15": "no",
+     "13": "yes",
+     "14": "yes",
+     "15": "yes",
      "16": "no",
      "17": "no",
      "18": "no",
@@ -490,7 +490,7 @@
     }
    }
   },
-  "update": "18.12.2026 23:44",
+  "update": "19.12.2026 05:18",
   "today": 1797631200
  }
 }
