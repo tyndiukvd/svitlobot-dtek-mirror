@@ -29,8 +29,9 @@ BASE = dict(variant='J', bg='q4', p='p1', fx=1350, tk='p', sw='lightcards', opt=
 #     Telegram не додає бічних полів (3:4 давало розмиті поля, перевірено в тест-каналі).
 #     3 — 18.12: «проста таблиця» (DTEK-стиль, render/table.py). Відкат: STYLE='card' + DESIGN=4 (старий шаблон card.html лишається).
 #     5 — 19.12: зебра «Змін» не накриває зелені лінії годин (розрив 7px), прозорість −⅓.
+#     6 — 23.12: лише горизонтальні зелені лінії 4px впритул до бірюзових; зебра = різниця з першим графіком дати.
 STYLE = 'table'
-DESIGN = 5 if STYLE == 'table' else 4
+DESIGN = 6 if STYLE == 'table' else 4
 
 
 def key(halves):

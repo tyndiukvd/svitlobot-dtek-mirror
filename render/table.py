@@ -104,6 +104,7 @@ def render_table(browser, base, data, out, tmpdir):
             page.close()
     labels = [dur(b - a) for a, b in halves_to_iv(data['halves'])]
     issues = qa_table.check(out, g, sg, labels, zp, 2)
+    issues += qa_table.check_layout(out, g, data['halves'], data.get('old'))
     if zp: os.remove(zp)
     if errs: issues.append('pageerror: ' + '; '.join(errs))
     return {'issues': issues}

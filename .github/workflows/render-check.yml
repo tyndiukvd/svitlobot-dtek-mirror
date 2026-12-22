@@ -37,8 +37,10 @@ jobs:
         run: |
           node render/qa/dump_scen.js /tmp/scen.json
           python render/qa/gallery.py /tmp/scen.json /tmp/gallery
-      - name: Таблиця, 27 сценаріїв з автоперевіркою
+      - name: Таблиця, 30 сценаріїв з автоперевіркою
         run: python render/qa/table_check.py /tmp/table
+      - name: Випадкові графіки + навмисно зламані картинки
+        run: python render/qa/fuzz_table.py 60 1
       - name: Реальні дані
         run: python scripts/render_images.py /tmp/real
       - name: Опублікувати в images-test

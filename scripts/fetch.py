@@ -99,7 +99,8 @@ def update_history(fact, fetched_at):
         if doc["revisions"] and doc["revisions"][-1]["hash"] == h:
             continue
         doc["revisions"].append({"seenAt": fetched_at, "sourceUpdate": fact["update"], "hash": h, "groups": raw})
-        doc["revisions"] = doc["revisions"][-MAX_REVISIONS:]
+        if len(doc["revisions"]) > MAX_REVISIONS:  # першу ревізію зберігаємо завжди: з нею порівнюється зебра «Змін»
+            doc["revisions"] = doc["revisions"][:1] + doc["revisions"][-(MAX_REVISIONS - 1):]
         dump(path, doc)
     # ограничить размер истории
     files = sorted(f for f in os.listdir(HIST) if re.match(r"\d{4}-\d{2}-\d{2}\.json$", f)) if os.path.isdir(HIST) else []
