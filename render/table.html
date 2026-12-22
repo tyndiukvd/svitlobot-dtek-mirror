@@ -139,6 +139,17 @@ body{background:#000}
 .lab.sm{font-size:24px;padding:0 10px;border-width:1.5px;line-height:1.1}
 #qa{font-size:13px;margin-top:10px;color:#9fb4bb;max-width:560px}
 
+/* Зелені лінії (23.12): лише горизонтальні, 4px, впритул до бірюзових; рамок у клітинок світла немає.
+   На #c діє saturate(1.15), тому #2eaa7a на картинці = rgb(32,174,119). */
+#c.HL .cell i.l,#c.HL .cell.l2{box-shadow:none!important}
+#c.HL .row{border-top:0}
+#c.HL .hl,#c.HL .cell{border-top:2px solid rgba(34,230,242,.38);background-clip:padding-box!important}
+#c.HL .row:first-child>*{border-top:0}
+#c.HL .cell.cu{margin-top:0}
+#c.HL .cell.ng{border-top-color:transparent}
+#c.HL .chg.rm{clip-path:none;box-shadow:none;border-radius:0}
+.gl{position:absolute;z-index:4;pointer-events:none;background:#2eaa7a} /* 4: світіння плашки «30 хв» не фарбує лінію */
+
 /*FIX*/
 .FX .lab{z-index:4}
 </style></head><body><div id="c"></div>
@@ -164,7 +175,7 @@ function build(){
   const yt=Y(s,0),yb=Y(e,1),cr0=rows[0].children[1].getBoundingClientRect();
   const P=v=>(v-rr.top)/zoom-R.clientTop;
   let y=P((yt+yb)/2);
-  if(st.m=='m'){const bl=document.createElement('div');bl.className='blk';const fl=st.c=='f';bl.style.top=(P(yt)+(fl?0:1.5))+'px';bl.style.height=((yb-yt)/zoom-(fl?0:3))+'px';bl.style.left=(((cr0.left-rr.left)/zoom-R.clientLeft)+(fl?0:2))+'px';bl.style.width=(cr0.width/zoom-(fl?0:4))+'px';R.appendChild(bl);{const hh=parseFloat(bl.style.height);if(hh>=190){const S=Math.round(Math.min(180,hh-46));const sl='<path d="M3.5 3.5l17 17" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>';bl.insertAdjacentHTML('beforeend','<svg class="ico b" width="'+S+'" height="'+S+'" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#fff"/>'+sl+'</svg><svg class="ico t" width="'+S+'" height="'+S+'" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="none" stroke="#fff" stroke-width="0.9" stroke-linejoin="round"/><path d="M3.5 3.5l17 17" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg><svg class="ico l" width="'+S+'" height="'+S+'" viewBox="0 0 24 24"><path d="M12 2a6.6 6.6 0 0 0-4.1 11.8c.7.6 1.1 1.3 1.1 2.2h6c0-.9.4-1.6 1.1-2.2A6.6 6.6 0 0 0 12 2zM9 17.5h6V19a1.6 1.6 0 0 1-1.6 1.6h-2.8A1.6 1.6 0 0 1 9 19z" fill="#fff"/>'+sl+'</svg>')}}}
+  if(st.m=='m'){const bl=document.createElement('div');bl.className='blk';const fl=st.c=='f';bl.style.top=(P(yt)+(fl?0:1.5))+'px';bl.style.height=((yb-yt)/zoom-(fl?0:3))+'px';bl.style.left=(((cr0.left-rr.left)/zoom-R.clientLeft)+(fl?0:2))+'px';bl.style.width=(cr0.width/zoom-(fl?0:4))+'px';R.appendChild(bl);{const hh=parseFloat(bl.style.height);if(hh>=135){/* від 2 год; на блоках до 3 год поле менше, щоб плашка не ховала блискавку */const S=Math.round(Math.min(180,hh-(hh<190?24:46)));const sl='<path d="M3.5 3.5l17 17" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>';bl.insertAdjacentHTML('beforeend','<svg class="ico b" width="'+S+'" height="'+S+'" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#fff"/>'+sl+'</svg><svg class="ico t" width="'+S+'" height="'+S+'" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="none" stroke="#fff" stroke-width="0.9" stroke-linejoin="round"/><path d="M3.5 3.5l17 17" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg><svg class="ico l" width="'+S+'" height="'+S+'" viewBox="0 0 24 24"><path d="M12 2a6.6 6.6 0 0 0-4.1 11.8c.7.6 1.1 1.3 1.1 2.2h6c0-.9.4-1.6 1.1-2.2A6.6 6.6 0 0 0 12 2zM9 17.5h6V19a1.6 1.6 0 0 1-1.6 1.6h-2.8A1.6 1.6 0 0 1 9 19z" fill="#fff"/>'+sl+'</svg>')}}}
   else{const q=rows[Math.min(11,Math.floor((s+e)/2-c0))].getBoundingClientRect();y=((q.top+q.bottom)/2-rr.top)/zoom-R.clientTop}
   if(ci==1&&a<12)return;
   {const lo=P(rows[0].getBoundingClientRect().top)+26,hi=P(rows[11].getBoundingClientRect().bottom)-26;y=Math.max(lo,Math.min(hi,y))}
@@ -214,12 +225,39 @@ function fixUp(){document.querySelectorAll('.col').forEach(col=>{
   const want=(B.bottom-B.top)<h+6?mid2:mid;
   l.style.top=(parseFloat(l.style.top)+(want-cy)/z)+'px'});
  })}
+// Зелені лінії і зебра (затверджено 23.12). Лінія стоїть: на кожній годині між світлими клітинками, на межі світла з
+// червоним блоком і на півгодині, де починається або закінчується зебра. Біля шапки та внизу таблиці її немає.
+function greenLines(){
+ const TH=4,GZ=3.5; // товщина лінії; відступ зебри від лінії
+ const n=D.halves,o=D.old||null,light=i=>n[i]!=='1',rm=i=>!!o&&o[i]==='1'&&light(i);
+ document.querySelectorAll('.col').forEach((col,ci)=>{
+  const base=ci*24,cs=getComputedStyle(col),bw=parseFloat(cs.borderTopWidth),rad=parseFloat(cs.borderBottomRightRadius)-bw;
+  const cr=col.getBoundingClientRect(),z=cr.width/col.offsetWidth,PX=v=>(v-cr.left)/z-bw,PY=v=>(v-cr.top)/z-bw;
+  const R=[...col.querySelectorAll('.row .cell i')].map(e=>e.getBoundingClientRect()),T=i=>PY(R[i].top),B=i=>PY(R[i].bottom);
+  const g0=PX(col.querySelector('.vl').getBoundingClientRect().right),g1=PX(col.querySelector('.vr').getBoundingClientRect().left);
+  const x0=PX(R[0].left)+3,x1=Math.min(PX(R[0].right)-2,g1-4); // зебра: поле до бірюзових ліній, як у червоних блоків
+  const runs=f=>{const r=[];for(let i=0;i<24;){if(!f(base+i)){i++;continue}let j=i;while(j<24&&f(base+j))j++;r.push([i,j]);i=j}return r};
+  const mk=(cls,l,t,rt,b)=>{const d=document.createElement('div');d.className=cls;Object.assign(d.style,{left:l+'px',top:t+'px',width:(rt-l)+'px',height:(b-t)+'px'});col.appendChild(d);return d};
+  col.querySelectorAll('.chg.rm').forEach(e=>e.remove());
+  col.querySelectorAll('.row .cell').forEach((e,k)=>{if(k&&(light(base+2*k-1)||light(base+2*k)))e.classList.add('ng')}); // лінія сітки не проходить під зеленою
+  runs(light).forEach(([a,b])=>{
+   const first=a===0,last=b===24,mid=[]; // mid: [півгодина, центр лінії]
+   for(let k=a+1;k<b;k++)if(k%2===0)mid.push([k,T(k)-1]);else if(rm(base+k-1)!==rm(base+k))mid.push([k,T(k)]);
+   if(!first)mid.unshift([a,T(a)+TH/2]);if(!last)mid.push([b,B(b-1)-TH/2]);
+   mid.forEach(([,y])=>mk('gl',g0,y-TH/2,g1,y+TH/2));
+   const ed=mid.map(([k,y])=>[k,y+TH/2+GZ,y-TH/2-GZ]); // [півгодина, верх зебри під лінією, низ зебри над лінією]
+   if(first)ed.unshift([0,T(0)+2]);if(last)ed.push([24,0,col.clientHeight-4]);
+   for(let q=1;q<ed.length;q++)if(rm(base+ed[q-1][0])){const d=mk('chg rm',x0,ed[q-1][1],x1,ed[q][2]);if(ed[q][0]===24)d.style.borderBottomRightRadius=Math.max(4,rad-4)+'px'}
+  })
+ });
+ c.classList.add('HL');
+}
 window.__geom=()=>{const R=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};
  return {cols:[...document.querySelectorAll('.col')].map(col=>{const cs=getComputedStyle(col);return {r:R(col),bw:parseFloat(cs.borderTopWidth),rad:parseFloat(cs.borderBottomRightRadius),
   th:R(col.querySelector('.th')),vl:R(col.querySelector('.vl')),vr:R(col.querySelector('.vr')),
-  blk:[...col.querySelectorAll('.blk')].map(R),lab:[...col.querySelectorAll('.lab')].map(e=>({r:R(e),t:e.textContent,fs:parseFloat(getComputedStyle(e).fontSize),bg:getComputedStyle(e).backgroundColor,fg:getComputedStyle(e).color})),
-  rm:[...col.querySelectorAll('.chg.rm')].map(R),
+  blk:[...col.querySelectorAll('.blk')].map(R),ico:[...col.querySelectorAll('.blk .ico')].map(R).filter(r=>r[2]>r[0]),lab:[...col.querySelectorAll('.lab')].map(e=>({r:R(e),t:e.textContent,fs:parseFloat(getComputedStyle(e).fontSize),bg:getComputedStyle(e).backgroundColor,fg:getComputedStyle(e).color})),
+  rm:[...col.querySelectorAll('.chg.rm')].map(R),gl:[...col.querySelectorAll('.gl')].map(R),
   cells:[...col.querySelectorAll('.row .cell')].map(e=>({r:R(e),c:e.className})),hl:[...col.querySelectorAll('.hl')].map(e=>({r:R(e),t:e.textContent,fs:parseFloat(getComputedStyle(e).fontSize)}))}}),
   texts:[...document.querySelectorAll('#c *')].filter(e=>e.children.length==0&&e.textContent.trim()).map(e=>({t:e.textContent,fs:parseFloat(getComputedStyle(e).fontSize),r:R(e)}))}};
-document.fonts.load('800 38px Inter').then(()=>document.fonts.ready).then(()=>{build();if(D.fix)fixUp();window.__done=1}).catch(e=>{window.__err=String(e)});
+document.fonts.load('800 38px Inter').then(()=>document.fonts.ready).then(()=>{build();if(D.fix)fixUp();greenLines();window.__done=1}).catch(e=>{window.__err=String(e)});
 </script></body></html>
