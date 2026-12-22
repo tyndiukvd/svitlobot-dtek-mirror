@@ -76,6 +76,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/publish_images.sh
-      - name: Упасть, если забор не удался
+      - name: Упасть (письмо), только если сбой длится дольше часа
         if: steps.fetch.outcome == 'failure'
-        run: exit 1
+        run: |
+          # Короткие блокировки Incapsula письма не шлют. Письмо уходит один раз:
+          # когда последний успешный забор был 60-85 минут назад (heartbeat.json
+          # обновляется только при успехе). Бот предупреждает в Telegram сам.
+          now=$(date +%s)
+          last=$(git fetch -q --depth=1 origin heartbeat 2>/dev/null \
+            && git show FETCH_HEAD:heartbeat.json | python3 -c 'import json,sys; print(json.load(sys.stdin)["lastCheckEpoch"])' || echo 0)
+          age=$(( (now - last) / 60 ))
+          echo "Забор не удался. Последний успех: ${age} мин назад."
+          if [ "$last" = "0" ]; then echo "heartbeat недоступен, падаем"; exit 1; fi
+          if [ "$age" -ge 60 ] && [ "$age" -lt 85 ]; then exit 1; fi
+          exit 0
