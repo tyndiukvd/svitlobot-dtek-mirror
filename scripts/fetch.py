@@ -17,7 +17,7 @@ OUT = os.path.join(ROOT, "data", "odesa.json")
 HIST = os.path.join(ROOT, "data", "history")
 DEBUG = os.path.join(ROOT, "debug")
 KEEP_DAYS = 60            # сколько дней истории хранить
-MAX_REVISIONS = 40        # максимум ревизий на один день
+MAX_REVISIONS = 150       # максимум ревизий на один день (зебра «Змін» показывает всю историю дня; реально бывает до 15)
 KYIV = ZoneInfo("Europe/Kyiv")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
@@ -99,7 +99,7 @@ def update_history(fact, fetched_at):
         if doc["revisions"] and doc["revisions"][-1]["hash"] == h:
             continue
         doc["revisions"].append({"seenAt": fetched_at, "sourceUpdate": fact["update"], "hash": h, "groups": raw})
-        if len(doc["revisions"]) > MAX_REVISIONS:  # першу ревізію зберігаємо завжди: з нею порівнюється зебра «Змін»
+        if len(doc["revisions"]) > MAX_REVISIONS:  # першу ревізію зберігаємо завжди: з неї починається історія дня
             doc["revisions"] = doc["revisions"][:1] + doc["revisions"][-(MAX_REVISIONS - 1):]
         dump(path, doc)
     # ограничить размер истории
