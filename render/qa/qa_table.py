@@ -121,6 +121,18 @@ def check_layout(png,g,halves,old=None):
     for k,t in expected_lines(halves,old,ci):
       hour=k%2==0; e=y(k)
       exp.append(e if t=='mid' else e-(3 if hour else 2) if t=='above' else e+(3 if hour else 2))
+    # перекреслена блискавка: рівно по одній на кожному червоному блоці від 2 год, по центру й у межах блока
+    long=[]; k=0
+    while k<24:
+      j=k
+      while j<24 and n[j]=='1': j+=1
+      if j-k>=4: long.append((y(k)+y(j))/2)
+      k=max(j,k+1)
+    if len(c['ico'])!=len(long): out.append(f"кол{ci+1}: блискавок {len(c['ico'])}, має бути {len(long)}")
+    for q in c['ico']:
+      B=next((b for b in c['blk'] if b[0]<=q[0] and b[2]>=q[2] and b[1]<=q[1]-8 and b[3]>=q[3]+8),None)
+      if not B: out.append(f'кол{ci+1}: блискавка виходить за червоний блок'); continue
+      if abs(q[0]+q[2]-B[0]-B[2])>3 or abs(q[1]+q[3]-B[1]-B[3])>3: out.append(f'кол{ci+1}: блискавка не по центру блока')
     got=sorted((l[1]+l[3])/2 for l in c['gl'])
     if len(got)!=len(exp): out.append(f'кол{ci+1}: зелених ліній {len(got)}, має бути {len(exp)}')
     else:
