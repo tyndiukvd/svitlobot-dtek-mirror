@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "source": "dtek-oem.com.ua",
- "fetchedAt": "2026-12-23T07:39:44Z",
- "lastSuccessAt": "2026-12-23T07:39:44Z",
+ "fetchedAt": "2026-12-23T14:51:12Z",
+ "lastSuccessAt": "2026-12-23T14:51:12Z",
  "lastUpdateStatus": "ok",
  "lastError": null,
- "sourceUpdate": "23.12.2026 09:34",
- "contentHash": "0d6ece7d4f844912",
+ "sourceUpdate": "23.12.2026 16:46",
+ "contentHash": "e316c1712f121201",
  "intervals": {
   "2026-12-23": {
    "GPV1.1": [],
@@ -15,16 +15,16 @@
    "GPV2.2": [],
    "GPV3.1": [
     {
-     "start": "18:00",
+     "start": "17:00",
      "end": "21:30",
      "possible": false,
-     "minutes": 210
+     "minutes": 270
     }
    ],
    "GPV3.2": [
     {
-     "start": "18:00",
-     "end": "21:30",
+     "start": "17:00",
+     "end": "20:30",
      "possible": false,
      "minutes": 210
     }
@@ -37,10 +37,10 @@
      "minutes": 180
     },
     {
-     "start": "18:00",
-     "end": "20:30",
+     "start": "20:00",
+     "end": "21:30",
      "possible": false,
-     "minutes": 150
+     "minutes": 90
     }
    ],
    "GPV4.2": [
@@ -51,10 +51,10 @@
      "minutes": 180
     },
     {
-     "start": "18:00",
+     "start": "20:00",
      "end": "21:30",
      "possible": false,
-     "minutes": 210
+     "minutes": 90
     }
    ],
    "GPV5.1": [],
@@ -209,7 +209,7 @@
      "15": "yes",
      "16": "yes",
      "17": "yes",
-     "18": "yes",
+     "18": "no",
      "19": "no",
      "20": "no",
      "21": "no",
@@ -235,11 +235,11 @@
      "15": "yes",
      "16": "yes",
      "17": "yes",
-     "18": "yes",
+     "18": "no",
      "19": "no",
      "20": "no",
-     "21": "no",
-     "22": "first",
+     "21": "first",
+     "22": "yes",
      "23": "yes",
      "24": "yes"
     },
@@ -262,10 +262,10 @@
      "16": "yes",
      "17": "yes",
      "18": "yes",
-     "19": "no",
-     "20": "no",
-     "21": "first",
-     "22": "yes",
+     "19": "yes",
+     "20": "yes",
+     "21": "no",
+     "22": "first",
      "23": "yes",
      "24": "yes"
     },
@@ -288,8 +288,8 @@
      "16": "yes",
      "17": "yes",
      "18": "yes",
-     "19": "no",
-     "20": "no",
+     "19": "yes",
+     "20": "yes",
      "21": "no",
      "22": "first",
      "23": "yes",
@@ -401,7 +401,7 @@
     }
    }
   },
-  "update": "23.12.2026 09:34",
+  "update": "23.12.2026 16:46",
   "today": 1797976800
  }
 }
