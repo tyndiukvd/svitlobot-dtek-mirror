@@ -152,6 +152,8 @@ def check_layout(png,g,halves,old=None):
       q=(y(k)+y(k+1))/2; red=n[k]=='1'; zeb=o[k]=='1' and not red
       if ch(c['blk'],q)!=red: out.append(f'кол{ci+1}: півгодина {k}: червоний блок {"відсутній" if red else "зайвий"}')
       if ch(c['rm'],q)!=zeb: out.append(f'кол{ci+1}: півгодина {k}: зебра {"відсутня" if zeb else "зайва"}')
+      lx=round(rows[0][0])+12; lp=a[int(q),lx]  # поле колонки «Час» ліворуч від цифр: червоне лише там, де є відключення
+      if bool(lp[0]-lp[1]>30)!=red: out.append(f'кол{ci+1}: півгодина {k}: підпис години {"не підсвічено" if red else "підсвічено зайве"}')
       px=a[int(q),xl+6:xl+14]
       if bool((isred(px)).mean()>.8)!=red: out.append(f'кол{ci+1}: півгодина {k}: колір на картинці не відповідає графіку')
     # край червоного блоку на своєму часі

@@ -33,7 +33,7 @@ jobs:
         run: |
           pip show playwright | head -2
           fc-list | grep -ci inter || true
-      - name: Зебра показує всю історію дня
+      - name: Зебра «Змін» = остання зміна
         run: python render/qa/history_check.py
       - name: 22 сценарії
         run: |

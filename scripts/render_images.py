@@ -5,7 +5,7 @@
 не може віддати «чужу» картинку: інший графік = інше ім'я):
   g-<дата>-<k>.png            поточний графік на кожну дату >= вчора
   c-<дата>-<kold>-<knew>.png  «Зміни» від кожного з 5 останніх попередніх графіків цієї дати до поточного;
-                              зеброю показано ВСЕ, що було відключенням у будь-якій версії за день, а тепер зі світлом
+                              зебра = те, що було відключенням у попередньому графіку, а тепер зі світлом (лише остання зміна)
 Ідемпотентно: уже наявні файли не перемальовуються (крім «Змін», у яких відтоді змінилась зебра); зайві PNG видаляються (але лише коли є що рендерити —
 порожні/биті дані ніколи не стирають наявні картинки). Картинка з проблемами автоперевірки (QA) не
 публікується: бот тоді шле текст.
@@ -33,15 +33,9 @@ def halves_of(slots):
     return h if render.HALVES_RE.match(h) else None
 
 
-def ever_off(versions):
-    """Півгодини, що були відключенням (1) хоча б в одній із версій графіка: 48 символів 0/1."""
-    return "".join("1" if "1" in col else "0" for col in zip(*versions))
-
-
-def needs_draw(name, data, existing, redraw, drawn_zebra):
-    """Чи малювати файл. Ім'я «Змін» не містить усієї історії дня: якщо графік повернувся до тієї самої пари
-    (А→Б→В→А→Б), зебра вже інша, і старий файл із таким ім'ям показав би неповну історію."""
-    return redraw or name not in existing or drawn_zebra.get(name) != data.get("old")
+def needs_draw(name, existing, redraw):
+    """Чи малювати файл: нове оформлення або файлу ще немає (ім'я = ключ від вмісту, тож наявний файл актуальний)."""
+    return redraw or name not in existing
 
 
 def upd_label(source_update):
@@ -73,15 +67,11 @@ def plan(group, keep_transitions, today):
             continue
         cur, upd = seq[-1]
         jobs.append((render.graph_name(date, cur), render.graph_data(date, cur, upd)))
-        # Зебра показує всю історію дня (23.12): кожне відключення, яке було в будь-якій версії, а тепер прибране,
-        # навіть якщо його додали вже після першого графіка. Проміжні пости «Змін» бот видаляє.
-        # Ім'я лишається парою «попередній-поточний»: за ним бот шукає файл.
-        history = ever_off([h for h, _ in seq[:-1]]) if len(seq) > 1 else cur
         # «Зміни» з кожного з останніх попередніх графіків до поточного: бот міг пропустити проміжну версію,
         # тоді він порівнює свій збережений графік із поточним — картинка для цієї пари теж має бути.
         for old, _ in seq[:-1][-keep_transitions:]:
             if render.changes_supported(old, cur):
-                jobs.append((render.change_name(date, old, cur), render.change_data(date, history, cur, upd)))
+                jobs.append((render.change_name(date, old, cur), render.change_data(date, old, cur, upd)))
     uniq = []
     for n, d in jobs:
         if n not in seen:
@@ -101,11 +91,11 @@ def main():
     changed, failed = False, []
     try:
         prev = json.load(open(os.path.join(a.out, "manifest.json"), encoding="utf-8"))
-        old_design, drawn_zebra = prev.get("design"), dict(prev.get("zebra") or {})
+        old_design = prev.get("design")
     except Exception:
-        old_design, drawn_zebra = None, {}
+        old_design = None
     redraw = old_design != render.DESIGN  # нове оформлення: перемальовуємо все (старі файли лишаються, доки нові не готові)
-    todo = [(n, d) for n, d in jobs if needs_draw(n, d, existing, redraw, drawn_zebra)]
+    todo = [(n, d) for n, d in jobs if needs_draw(n, existing, redraw)]
     if todo:
         tmp = os.path.join(a.out, ".tmp"); os.makedirs(tmp, exist_ok=True)
         res = render.render_many(todo, tmp)
@@ -115,7 +105,6 @@ def main():
             if qa["issues"] or size > MAX_BYTES:
                 failed.append({"name": n, "issues": qa["issues"][:5], "bytes": size}); os.remove(p); continue
             os.replace(p, os.path.join(a.out, n)); changed = True
-            drawn_zebra[n] = dict(todo)[n].get("old")
         os.rmdir(tmp)
     if wanted:  # прибираємо старе лише коли дані живі
         for f in existing - wanted:
@@ -124,7 +113,7 @@ def main():
     if changed or redraw or not os.path.exists(os.path.join(a.out, "manifest.json")):
         man = {"schemaVersion": 1, "design": render.DESIGN, "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                "group": a.group, "files": {f: os.path.getsize(os.path.join(a.out, f)) for f in files},
-               "zebra": {f: drawn_zebra[f] for f in files if drawn_zebra.get(f)}, "failed": failed}
+               "failed": failed}
         json.dump(man, open(os.path.join(a.out, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         changed = True
     print(json.dumps({"changed": changed, "files": len(files), "rendered": len(todo) - len(failed), "failed": failed}, ensure_ascii=False))
