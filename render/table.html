@@ -150,13 +150,6 @@ body{background:#000}
 #c.HL .chg.rm{clip-path:none;box-shadow:none;border-radius:0}
 .gl{position:absolute;z-index:4;pointer-events:none;background:#2eaa7a} /* 4: світіння плашки «30 хв» не фарбує лінію */
 
-
-/* 23.12 (v7): час відключення в колонці «Час» — червона заливка; на півгодині заливається лише та половина рядка, де є відключення.
-   Лише для поточних відключень (клітинка має i.o); зебра «Змін» (прибране) сюди не потрапляє. */
-.row:has(i:nth-child(1).o):has(i:nth-child(2).o) .hl{background:linear-gradient(90deg,rgba(248,56,90,.30),rgba(248,56,90,.12))}
-.row:has(i:nth-child(1).o):not(:has(i:nth-child(2).o)) .hl{background:linear-gradient(90deg,rgba(248,56,90,.30),rgba(248,56,90,.12)) top/100% 50% no-repeat,linear-gradient(90deg,rgba(34,230,242,.20),rgba(34,230,242,.07)) bottom/100% 50% no-repeat}
-.row:has(i:nth-child(2).o):not(:has(i:nth-child(1).o)) .hl{background:linear-gradient(90deg,rgba(34,230,242,.20),rgba(34,230,242,.07)) top/100% 50% no-repeat,linear-gradient(90deg,rgba(248,56,90,.30),rgba(248,56,90,.12)) bottom/100% 50% no-repeat}
-
 /*FIX*/
 .FX .lab{z-index:4}
 </style></head><body><div id="c"></div>
