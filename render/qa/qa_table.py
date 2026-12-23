@@ -146,6 +146,14 @@ def check_layout(png,g,halves,old=None):
       row=a[int(m)]; k=''.join('c' if iscyan(q) else 'g' if isgreen(q) else '.' for q in row[xl-2:xr+2])
       import re
       if not re.fullmatch('c+g+c+',k): out.append(f'кол{ci+1}: лінія y={m:.0f} не впритул до бірюзової')
+    # смуги зебри (x+y = const, період 18*sqrt(2) px) мають однакову фазу в усіх клітинках колонки: єдиний візерунок
+    ph=[]
+    for b in c['rm']:
+      x=np.arange(round(b[0])+4,round(b[2])-4); v=0
+      for yy in range(round(b[1])+3,round(b[3])-3):
+        w=(a[yy,x,0]-a[yy,x,1]).astype(float); v+=((w-w.mean())*np.exp(2j*np.pi*(x+yy)/(18*2**.5))).sum()
+      ph.append(np.angle(v))
+    if any(abs(np.angle(np.exp(1j*(q-ph[0]))))>.35 for q in ph): out.append(f'кол{ci+1}: смуги зебри не продовжуються через лінію')
     # вміст кожної півгодини
     ch=lambda R,q: any(x[1]+2<q<x[3]-2 for x in R)
     for k in range(24):

@@ -247,7 +247,7 @@ function greenLines(){
    mid.forEach(([,y])=>mk('gl',g0,y-TH/2,g1,y+TH/2));
    const ed=mid.map(([k,y])=>[k,y+TH/2+GZ,y-TH/2-GZ]); // [півгодина, верх зебри під лінією, низ зебри над лінією]
    if(first)ed.unshift([0,T(0)+2]);if(last)ed.push([24,0,col.clientHeight-4]);
-   for(let q=1;q<ed.length;q++)if(rm(base+ed[q-1][0])){const d=mk('chg rm',x0,ed[q-1][1],x1,ed[q][2]);if(ed[q][0]===24)d.style.borderBottomRightRadius=Math.max(4,rad-4)+'px'}
+   for(let q=1;q<ed.length;q++)if(rm(base+ed[q-1][0])){const d=mk('chg rm',x0,ed[q-1][1],x1,ed[q][2]);d.style.backgroundSize='100% '+col.clientHeight+'px';d.style.backgroundPosition='0 '+(-ed[q-1][1])+'px';/* спільне полотно на всю колонку: смуги продовжуються під зеленими лініями */if(ed[q][0]===24)d.style.borderBottomRightRadius=Math.max(4,rad-4)+'px'}
   })
  });
  c.classList.add('HL');
