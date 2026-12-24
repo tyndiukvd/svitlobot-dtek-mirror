@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "source": "dtek-oem.com.ua",
- "fetchedAt": "2026-12-23T22:02:49Z",
- "lastSuccessAt": "2026-12-23T22:02:49Z",
+ "fetchedAt": "2026-12-24T04:24:56Z",
+ "lastSuccessAt": "2026-12-24T04:24:56Z",
  "lastUpdateStatus": "ok",
  "lastError": null,
- "sourceUpdate": "23.12.2026 22:40",
- "contentHash": "65348ff9cb6ece4f",
+ "sourceUpdate": "24.12.2026 06:19",
+ "contentHash": "3e0b96c37afe1401",
  "intervals": {
   "2026-12-24": {
    "GPV1.1": [],
@@ -53,14 +53,7 @@
     }
    ],
    "GPV5.1": [],
-   "GPV5.2": [
-    {
-     "start": "08:00",
-     "end": "11:30",
-     "possible": false,
-     "minutes": 210
-    }
-   ],
+   "GPV5.2": [],
    "GPV6.1": [],
    "GPV6.2": []
   }
@@ -311,10 +304,10 @@
      "6": "yes",
      "7": "yes",
      "8": "yes",
-     "9": "no",
-     "10": "no",
-     "11": "no",
-     "12": "first",
+     "9": "yes",
+     "10": "yes",
+     "11": "yes",
+     "12": "yes",
      "13": "yes",
      "14": "yes",
      "15": "yes",
@@ -382,7 +375,7 @@
     }
    }
   },
-  "update": "23.12.2026 22:40",
+  "update": "24.12.2026 06:19",
   "today": 1798063200
  }
 }
