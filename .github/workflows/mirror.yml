@@ -14,21 +14,28 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Редкий опрос, пока DTEK блокирует (раз в час)
+        id: gate
+        run: python3 scripts/outage_state.py gate
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
         with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt }
       - run: pip install -r requirements.txt
+        if: steps.gate.outputs.skip != 'true'
       - name: Кэш браузера Playwright
         id: pw
+        if: steps.gate.outputs.skip != 'true'
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
-      - if: steps.pw.outputs.cache-hit != 'true'
+      - if: steps.gate.outputs.skip != 'true' && steps.pw.outputs.cache-hit != 'true'
         run: playwright install --with-deps chromium
-      - if: steps.pw.outputs.cache-hit == 'true'
+      - if: steps.gate.outputs.skip != 'true' && steps.pw.outputs.cache-hit == 'true'
         run: playwright install-deps chromium
       - name: Забрать график
         id: fetch
+        if: steps.gate.outputs.skip != 'true'
         run: python scripts/fetch.py
         continue-on-error: true
       - name: Сохранить debug при сбое
@@ -39,7 +46,14 @@ jobs:
           path: debug/
           if-no-files-found: ignore
           retention-days: 3
+      - name: Записать неудачную попытку и решить, слать ли письмо
+        id: record
+        if: steps.fetch.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/outage_state.py record
       - name: Коммит, если есть изменения
+        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "dtek-mirror[bot]"
           git config user.email "actions@users.noreply.github.com"
@@ -76,17 +90,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/publish_images.sh
-      - name: Упасть (письмо), только если сбой длится дольше часа
-        if: steps.fetch.outcome == 'failure'
+      - name: "Упасть (письмо): простой больше часа, затем раз в 6 часов"
+        if: steps.record.outputs.alert == 'true'
         run: |
-          # Короткие блокировки Incapsula письма не шлют. Письмо уходит один раз:
-          # когда последний успешный забор был 60-85 минут назад (heartbeat.json
-          # обновляется только при успехе). Бот предупреждает в Telegram сам.
-          now=$(date +%s)
-          last=$(git fetch -q --depth=1 origin heartbeat 2>/dev/null \
-            && git show FETCH_HEAD:heartbeat.json | python3 -c 'import json,sys; print(json.load(sys.stdin)["lastCheckEpoch"])' || echo 0)
-          age=$(( (now - last) / 60 ))
-          echo "Забор не удался. Последний успех: ${age} мин назад."
-          if [ "$last" = "0" ]; then echo "heartbeat недоступен, падаем"; exit 1; fi
-          if [ "$age" -ge 60 ] && [ "$age" -lt 85 ]; then exit 1; fi
-          exit 0
+          echo "DTEK не отвечает ${{ steps.record.outputs.age }} мин: сигнал"
+          exit 1

@@ -107,7 +107,13 @@ def main():
             os.replace(p, os.path.join(a.out, n)); changed = True
         os.rmdir(tmp)
     if wanted:  # прибираємо старе лише коли дані живі
+        # Лише картинки за дати раніше за вчора: картинки «на вимогу» (render-on-demand.yml, графік запасного джерела)
+        # лежать поруч і не входять до wanted, тож їх не можна стирати, поки дата актуальна.
+        yesterday = (today - timedelta(days=1)).isoformat()
         for f in existing - wanted:
+            m = re.match(r"^[gc]-(\d{4}-\d{2}-\d{2})-", f)
+            if m and m.group(1) >= yesterday:
+                continue
             os.remove(os.path.join(a.out, f)); changed = True
     files = sorted(f for f in os.listdir(a.out) if f.endswith(".png"))
     if changed or redraw or not os.path.exists(os.path.join(a.out, "manifest.json")):
