@@ -150,6 +150,12 @@ body{background:#000}
 #c.HL .chg.rm{clip-path:none;box-shadow:none;border-radius:0}
 .gl{position:absolute;z-index:4;pointer-events:none;background:#2eaa7a} /* 4: світіння плашки «30 хв» не фарбує лінію */
 
+/* Години відключення (варіант Г3): червона заливка поверх звичайної бірюзової, посилюється до блока; на півгодині — лише половина рядка.
+   Лише поточні відключення (i.o); зебра «Змін» сюди не потрапляє. */
+#c .row:has(i:nth-child(1).o):has(i:nth-child(2).o) .hl{background:linear-gradient(90deg,rgba(104,31,47,.28),rgba(104,31,47,.70) 50%,rgb(104,31,47)),linear-gradient(90deg,rgba(34,230,242,.20),rgba(34,230,242,.07))}
+#c .row:has(i:nth-child(1).o):not(:has(i:nth-child(2).o)) .hl{background:linear-gradient(90deg,rgba(104,31,47,.28),rgba(104,31,47,.70) 50%,rgb(104,31,47)) top/100% 50% no-repeat,linear-gradient(90deg,rgba(34,230,242,.20),rgba(34,230,242,.07))}
+#c .row:has(i:nth-child(2).o):not(:has(i:nth-child(1).o)) .hl{background:linear-gradient(90deg,rgba(104,31,47,.28),rgba(104,31,47,.70) 50%,rgb(104,31,47)) bottom/100% 50% no-repeat,linear-gradient(90deg,rgba(34,230,242,.20),rgba(34,230,242,.07))}
+
 /*FIX*/
 .FX .lab{z-index:4}
 </style></head><body><div id="c"></div>
