@@ -1,7 +1,7 @@
 import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "render"))
-import render_on_demand as od, render, render_images as ri
+import render_on_demand as od, render, render_images as ri, table
 
 # Эталон имени для графика со получасами и «можливо»; те же значения проверяет JS-тест бота (tests/schedule.test.js).
 SLOTS = {str(h): "yes" for h in range(1, 25)}
@@ -27,6 +27,11 @@ class T(unittest.TestCase):
                      ("2026-12-30", HALVES, "", "<b>"), ("../../x", HALVES, "", "")):
             with self.assertRaises(ValueError):
                 od.build_jobs(*args)
+
+    def test_foot_without_time(self):
+        for u in ("", None):
+            self.assertEqual(table.foot_text(u), "за даними ДТЕК")
+        self.assertEqual(table.foot_text("30.12 о 12:45"), "за даними ДТЕК · оновлено 30.12 о 12:45")
 
 
 if __name__ == "__main__":
