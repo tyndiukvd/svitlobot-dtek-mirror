@@ -11,6 +11,7 @@ BREAK = {  # опис: CSS, який псує картинку
     'лінія зміщена': '.gl{margin-top:4px}', 'лінія товща': '.gl{outline:1px solid #2eaa7a}', 'лінія не доходить до бірюзової': '.gl{transform:scaleX(.96)}',
     'лінія налазить на бірюзову': '.gl{z-index:9!important;transform:scaleX(1.04)}', 'лінії зникли': '.gl{display:none}', 'рамки клітинок повернулись': '#c.HL .cell.l2{box-shadow:inset 0 0 0 2px #3ddc84!important}',
     'зебра зміщена': '.chg.rm{margin-top:9px}', 'зебра зникла': '.chg.rm{display:none!important}', 'червоний блок зміщений': '.blk{margin-top:9px}', 'блискавка зникла': '.blk .ico{display:none!important}', 'блискавка зміщена': '.blk .ico{margin-top:14px}', 'блискавка завелика': '.blk .ico{width:200px;height:200px}',
+    'підсвітку годин прибрано': '#c .row .hl{background:rgba(34,230,242,.1)!important}', 'підсвічено цілу годину замість половини': '#c .row:has(i.o) .hl{background:rgba(248,56,90,.3)!important}',
     'червоне на бірюзовій': '.blk{margin-left:-4px!important}'}
 
 def rnd(r):
