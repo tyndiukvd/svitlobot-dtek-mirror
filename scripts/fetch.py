@@ -8,6 +8,8 @@
 пустой/подозрительный ответ - ошибка; коммит только если изменился contentHash.
 """
 import hashlib, json, os, re, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import attention  # noqa: E402
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -122,7 +124,11 @@ def fetch_fact():
                     page.wait_for_function("typeof DisconSchedule !== 'undefined' && !!DisconSchedule.fact", timeout=30000)
                     fact = page.evaluate("DisconSchedule.fact")
                     validate(fact)
-                    return fact
+                    try:  # объявления страницы: ошибка чтения блока не должна ронять забор графика
+                        texts = page.evaluate("[...document.querySelectorAll('.m-attention__text')].map(e => e.innerText)")
+                    except Exception:  # noqa: BLE001
+                        texts = None
+                    return fact, (attention.summarize(texts) if texts is not None else None)
                 except Exception:
                     os.makedirs(DEBUG, exist_ok=True)
                     try:
@@ -151,7 +157,7 @@ def main():
     now = now_iso()
     old = load(OUT)
     try:
-        fact = fetch_fact()
+        fact, attn = fetch_fact()
     except Exception as e:  # noqa: BLE001
         err = str(e)[:300]
         print("ОШИБКА:", err, file=sys.stderr)
@@ -163,11 +169,11 @@ def main():
         dump(OUT, old)
         return 2
     h = content_hash(fact)
-    if old and old.get("contentHash") == h and old.get("lastUpdateStatus") == "ok":
+    if old and old.get("contentHash") == h and old.get("lastUpdateStatus") == "ok" and old.get("attention") == attn:
         print("без изменений"); return 0
     doc = {"schemaVersion": 1, "source": "dtek-oem.com.ua", "fetchedAt": now, "lastSuccessAt": now,
            "lastUpdateStatus": "ok", "lastError": None, "sourceUpdate": fact["update"],
-           "contentHash": h, "intervals": normalize(fact), "fact": fact}
+           "contentHash": h, "attention": attn, "intervals": normalize(fact), "fact": fact}
     dump(OUT, doc)
     update_history(fact, now)
     print("обновлено:", fact["update"])
