@@ -9,6 +9,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SHELL_RED = 'n'
 
 
+def foot_text(upd):
+    """Підпис у підвалі. Запасне джерело часу оновлення може не давати: тоді без «оновлено» (30.12 вийшло «оновлено» і порожньо)."""
+    return 'за даними ДТЕК' + (' · оновлено ' + upd if upd else '')
+
+
 def halves_to_iv(h):
     out, a = [], None
     for i, ch in enumerate(h + '#'):
@@ -50,11 +55,11 @@ def make_shell(browser, base, data, out):
         page.wait_for_timeout(250)
         page.evaluate(open(os.path.join(HERE, 'inject.js'), encoding='utf-8').read(), 'B2M')
         page.wait_for_timeout(150)
-        page.evaluate("""(upd)=>{const c=document.getElementById('c');c.classList.add('c2');
+        page.evaluate("""(foot)=>{const c=document.getElementById('c');c.classList.add('c2');
           [...document.querySelector('.z').children].forEach(e=>{if(!e.classList.contains('g1')&&!e.classList.contains('foot'))e.style.visibility='hidden'});
           const f=document.querySelector('.foot');f.querySelector('.logo').style.display='none';
           f.style.cssText+=';position:absolute;left:0;right:0;bottom:-12px;padding-top:18px;margin:0';
-          f.querySelector('.brand span').textContent='за даними ДТЕК · оновлено '+upd;}""", data.get('upd', ''))
+          f.querySelector('.brand span').textContent=foot;}""", foot_text(data.get('upd')))
         page.wait_for_timeout(80)
         sg = page.evaluate("""()=>{const R=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};const d=document.querySelector('.date'),s=document.querySelector('.brand span');
           return {date:R(d),dateOver:d.scrollWidth-d.clientWidth,span:R(s),spanOver:s.scrollWidth-s.clientWidth,b:R(document.querySelector('.brand b')),link:R(document.querySelector('.link')),
