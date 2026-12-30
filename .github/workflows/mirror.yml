@@ -49,11 +49,6 @@ jobs:
           if [ "$last" = "0" ]; then age=99999; else age=$(( (now - last) / 60 )); fi
           echo "Забор с DTEK не удался. Последний успех: ${age} мин назад."
           echo "min=$age" >> "$GITHUB_OUTPUT"
-      - name: Запасной источник (outage-data-ua) в историю, если DTEK не пускает больше часа
-        id: fallback
-        if: steps.fetch.outcome == 'failure' && steps.age.outputs.min >= 60
-        continue-on-error: true
-        run: python scripts/fallback_odu.py
       - name: Коммит, если есть изменения
         run: |
           git config user.name "dtek-mirror[bot]"
@@ -86,7 +81,7 @@ jobs:
           git commit -qm "heartbeat"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:heartbeat
       - name: Картинки графика (ветка images, один коммит, без роста истории)
-        if: steps.fetch.outcome == 'success' || steps.fallback.outcome == 'success'
+        if: steps.fetch.outcome == 'success'
         continue-on-error: true   # сбой рендера не должен ронять зеркало: бот в этом случае шлёт текст
         env:
           GH_TOKEN: ${{ github.token }}

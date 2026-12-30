@@ -1,0 +1,79 @@
+name: Render on demand
+# Картинка графика «на вимогу»: бот перейшов на запасне джерело й просить намалювати ТІ САМІ дані, що він прочитав.
+# Окрема від mirror.yml (своя concurrency), щоб не стояти в черзі за спробою забору з DTEK.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Дата графіка YYYY-MM-DD"
+        required: true
+      new:
+        description: "Графік: 48 символів 0/1/2 (півгодини доби)"
+        required: true
+      old:
+        description: "Попередній графік (48 символів) для картинки «Зміни»; порожньо — лише графік"
+        required: false
+        default: ""
+      upd:
+        description: "Підпис «оновлено», напр. 30.12 о 09:06 (може бути порожнім)"
+        required: false
+        default: ""
+concurrency:
+  group: render-on-demand
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Перевірка вхідних даних
+        env:
+          IN_DATE: ${{ inputs.date }}
+          IN_NEW: ${{ inputs.new }}
+          IN_OLD: ${{ inputs.old }}
+          IN_UPD: ${{ inputs.upd }}
+        run: |
+          [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "date"; exit 1; }
+          [[ "$IN_NEW" =~ ^[012]{48}$ ]] || { echo "new"; exit 1; }
+          [[ -z "$IN_OLD" || "$IN_OLD" =~ ^[012]{48}$ ]] || { echo "old"; exit 1; }
+          [[ -z "$IN_UPD" || "$IN_UPD" =~ ^[0-9]{2}\.[0-9]{2}\ о\ [0-9]{2}:[0-9]{2}$ ]] || { echo "upd"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt }
+      - run: pip install -r requirements.txt
+      - name: Кеш браузера Playwright
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - if: steps.pw.outputs.cache-hit != 'true'
+        run: playwright install --with-deps chromium
+      - if: steps.pw.outputs.cache-hit == 'true'
+        run: playwright install-deps chromium
+      - name: Намалювати
+        env:
+          IN_DATE: ${{ inputs.date }}
+          IN_NEW: ${{ inputs.new }}
+          IN_OLD: ${{ inputs.old }}
+          IN_UPD: ${{ inputs.upd }}
+        run: python scripts/render_on_demand.py /tmp/od --date "$IN_DATE" --new "$IN_NEW" --old "$IN_OLD" --upd "$IN_UPD"
+      - name: Опублікувати в гілку images (додати файли, без видалення чужих)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/img && git clone -q --depth 1 --branch images "$URL" /tmp/img
+            cp /tmp/od/*.png /tmp/img/
+            cd /tmp/img
+            git config user.name "dtek-mirror[bot]"; git config user.email "actions@users.noreply.github.com"
+            git add -A
+            if git diff --cached --quiet; then echo "уже опубліковано"; exit 0; fi
+            git commit -qm "on-demand $(date -u +%FT%TZ)"
+            if git push -q "$URL" HEAD:images; then echo "опубліковано"; exit 0; fi
+            cd /; sleep $((i * 3))
+          done
+          exit 1
