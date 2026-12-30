@@ -14,6 +14,12 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 URL = "https://www.dtek-oem.com.ua/ua/shutdowns"
+HOME_URL = "https://www.dtek-oem.com.ua/ua"
+NEWS_URL = "https://www.dtek-oem.com.ua/ua/news"
+JS_ATTENTION = "[...document.querySelectorAll('.m-attention__text')].map(e => e.innerText)"
+JS_NEWS = ("[...document.querySelectorAll('.news__item')].map(e => ({"
+           "date: (e.querySelector('.news__date') || {}).textContent || '', "
+           "title: (e.querySelector('.news__subtitle') || {}).textContent || ''}))")
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "data", "odesa.json")
 HIST = os.path.join(ROOT, "data", "history")
@@ -110,6 +116,24 @@ def update_history(fact, fetched_at):
         os.remove(os.path.join(HIST, f))
 
 
+def read_list(page, url, marker, js):
+    """Список с дополнительной страницы; None = прочитать не удалось (в т.ч. страница-заглушка без marker)."""
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=20000)
+        page.wait_for_selector(marker, state="attached", timeout=10000)
+        return page.evaluate(js)
+    except Exception as e:  # noqa: BLE001
+        print(f"[notice] {url}: {str(e)[:150]}", file=sys.stderr)
+        return None
+
+
+def read_notice(page):
+    """Плашка на главной и новости об экстренных. Только запись: сбой не влияет на забор графика."""
+    # .media-list (блок новостей) есть на настоящей главной всегда, даже когда плашки нет
+    return attention.site_notice(read_list(page, HOME_URL, ".media-list", JS_ATTENTION),
+                                 read_list(page, NEWS_URL, ".news__item", JS_NEWS))
+
+
 def fetch_fact():
     from playwright.sync_api import sync_playwright
     last = None
@@ -125,10 +149,10 @@ def fetch_fact():
                     fact = page.evaluate("DisconSchedule.fact")
                     validate(fact)
                     try:  # объявления страницы: ошибка чтения блока не должна ронять забор графика
-                        texts = page.evaluate("[...document.querySelectorAll('.m-attention__text')].map(e => e.innerText)")
+                        texts = page.evaluate(JS_ATTENTION)
                     except Exception:  # noqa: BLE001
                         texts = None
-                    return fact, (attention.summarize(texts) if texts is not None else None)
+                    return fact, (attention.summarize(texts) if texts is not None else None), read_notice(page)
                 except Exception:
                     os.makedirs(DEBUG, exist_ok=True)
                     try:
@@ -157,7 +181,7 @@ def main():
     now = now_iso()
     old = load(OUT)
     try:
-        fact, attn = fetch_fact()
+        fact, attn, notice = fetch_fact()
     except Exception as e:  # noqa: BLE001
         err = str(e)[:300]
         print("ОШИБКА:", err, file=sys.stderr)
@@ -169,11 +193,12 @@ def main():
         dump(OUT, old)
         return 2
     h = content_hash(fact)
-    if old and old.get("contentHash") == h and old.get("lastUpdateStatus") == "ok" and old.get("attention") == attn:
+    if old and old.get("contentHash") == h and old.get("lastUpdateStatus") == "ok" and old.get("attention") == attn \
+            and old.get("siteNotice") == notice:
         print("без изменений"); return 0
     doc = {"schemaVersion": 1, "source": "dtek-oem.com.ua", "fetchedAt": now, "lastSuccessAt": now,
            "lastUpdateStatus": "ok", "lastError": None, "sourceUpdate": fact["update"],
-           "contentHash": h, "attention": attn, "intervals": normalize(fact), "fact": fact}
+           "contentHash": h, "attention": attn, "siteNotice": notice, "intervals": normalize(fact), "fact": fact}
     dump(OUT, doc)
     update_history(fact, now)
     print("обновлено:", fact["update"])
